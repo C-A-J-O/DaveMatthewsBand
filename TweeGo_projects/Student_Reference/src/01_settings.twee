@@ -25,6 +25,12 @@ Important for collaborators:
 :: StoryInit
 /* --- Player setup --- */
 <<set $player_Name      = "YourName">>
+<<set $daysPassed       = 8>>
+<<set $bankAccount      = 900>>
+<<set $rent             = 0>>
+<<set $month            = "January">>
+<<set $date             = 10>>
+
 
 /* --- Character names --- */
 <<set $mentor_Name       = "Morgan">>
@@ -35,7 +41,7 @@ Important for collaborators:
 <<set $topic_Question = "How do archives shape the stories communities remember?" >>
 
 /* --- General state flags --- */
-<<set $progress = 0>> 
+<<set $progress          = 0>> 
 
 /* --- Accessibility / UX flags --- */
 <<set $a11y_highContrast = false>>
