@@ -1,0 +1,75 @@
+:: CSS_Header[stylesheet]
+
+.current-values {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 10px;
+  padding: 10px;
+  flex-wrap: nowrap; /* force single row */
+}
+
+/* Each top-level article should align in the same row */
+.current-values > article {
+  flex: 1 1 auto;
+  text-align: center;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Ensure any images inside align correctly */
+.current-values img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  object-fit: contain;
+}
+
+/* Resize and constrain the calendar image */
+.current-values img.calendar {
+  max-width: 100px;       /* resize as needed */
+  height: auto;
+  flex-shrink: 0;    /* don’t shrink below 100px */
+}
+
+/* Optional: if your .header-img (with calendar) should take less width */
+.current-values .header-img {
+  flex: 0 0 100px; /* fixed narrow column for image */
+  text-align: center;
+}
+
+article.balance.value, article.debt.value, article.rent.value, article.days-passed.value, article.fine.value, article.fee.value, article.license.value {
+  font-size: 1.75em;
+}
+
+article.debt.value, article.rent.value, article.fine.value, article.fee.value, article.license.value {
+  color: #ff6666; /* red */
+}
+
+article.balance.value {
+  color: #ade6bb; /* green */
+}
+
+article.days-passed.value {
+  color: #fee12b; /* pineapple yellow */
+}
+
+
+/* Optional: make layout stack on narrow screens */
+@media (max-width: 700px) {
+  .header-img {
+    display: none; /* the calendar and wallet do not display on smaller viewports */
+  }
+  .current-values {
+    flex-wrap: wrap; /* allow wrapping */
+  }
+
+  article.balance.value, article.debt.value, article.rent.value, article.days-passed.value, article.fine.value, article.fee.value, article.license.value {
+    font-size: 1.25em;
+  }
+  
+} /**** close media query ****/
