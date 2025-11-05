@@ -1,0 +1,46 @@
+/* 
+===============================================================================
+ 41_passage_header.twee — Passage Name: PassageHeader
+===============================================================================
+
+This defines what appears at the top of every passage, in the header, unless the
+passage has the tag [noheader]
+
+===============================================================================
+*/
+
+:: PassageHeader
+//Current Passage Name (for debugging):// <<print passage()>>
+
+<<if !tags().includes('noheader')>>
+  <header id="player-info">
+    <section id="stats">
+      <article class="current-values">
+
+        <article class="header-img">
+          <img class="calendar" src="../assets/images/calendar.png" title="calendar icon" alt="Calendar image" />
+        </article>
+        
+        <article class="data">
+          <article class="label days-passed">Day</article>
+          <article class="value days-passed">$daysPassed</article>
+        </article>
+
+        <article class="header-img">
+          <img class="wallet" src="../assets/images/wallet-full.png" alt="image of wallet with money" title="full wallet" />
+        </article>
+
+        <article class="money data">
+          <article class="label balance">Balance</article>
+          <article class="value balance">$<<print $bankAccount>></article>
+        </article>
+
+        <article class="data">
+          <article class="label rent">Rent</article>
+          <article class="value rent">$<<print $rent>></article>
+        </article>
+      </article> <!--close current-values --> 
+
+    </section>
+  </header>
+<</if>>
