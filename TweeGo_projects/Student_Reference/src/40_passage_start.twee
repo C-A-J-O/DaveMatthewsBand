@@ -3,13 +3,16 @@
   40_passage_start.twee — Passage Name: Start
 ===============================================================================
 
-This is where the project will start from when running.
+
+Important for collaborators:
+- position and size are the associateive box's position and size on Twine editor's visual map.
+
 
 ===============================================================================
 */
 
 
-:: Start
+:: Start [noheader]
 <<set $step = 0>>
 
 <<set _scene = [
@@ -37,11 +40,47 @@ This is where the project will start from when running.
 <section id="dialogue-area"><<RenderScene _scene $step>></section>
 <section id="controls"><<NavControls _scene $step>></section>
 
+:: PassageHeader
+<header id="player-info">
+  <section id="stats">
+    <article class="current-values">
+
+      <article class="header-img">
+        <img class="calendar" src="../assets/images/calendar.png" title="calendar icon" alt="Calendar image" />
+      </article>
+      
+      <article class="data">
+        <article class="label days-passed">Day</article>
+        <article class="value days-passed">$daysPassed</article>
+      </article>
+
+      <article class="header-img">
+        <img class="wallet" src="../assets/images/wallet-full.png" alt="image of wallet with money" title="full wallet" />
+      </article>
+
+      <article class="money data">
+        <article class="label balance">Balance</article>
+        <article class="value balance">$<<print $bankAccount>></article>
+      </article>
+
+      <article class="data">
+        <article class="label rent">Rent</article>
+        <article class="value rent">$<<print $rent>></article>
+      </article>
+    </article> <!--close current-values --> 
+
+  </section>
+</header>
+
 :: Choice Hub
 Choose a path:
 
-* [[Reading Room|Reading Room]]
-* [[Town Square|Town Square]]
-* [[Replay Intro|Start]]
+<ul class="choices-list">
+  <li>[[Reading Room|Reading Room]]</li>
+  <li>[[Town Square|Town Square]]</li>
+  <li>[[Replay Intro|Start]]</li>
+</ul>
 
-
+:: Town Square
+Open air, quick interviews, stories in motion.  
+[[Back to Choices|Choice Hub]]
